@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área do Cliente - Fly Mídia</title>
+
+<!-- ===== ESTILOS INLINE (substitui o style antigo) ===== -->
+<style>
+ 
+:root {
+  --bg-100: #0f1724;
+  --card: #ffffff;
+  --muted: #a4aac2; /* mais legível */
+  --accent1: #667eea;
+  --accent2: #764ba2;
+  --success: #2ecc71;
+  --danger: #e74c3c;
+  --warning: #f39c12;
+  --glass: rgba(255, 255, 255, 0.06);
+}
+* { 
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {text-align: center;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(102,126,234,0.08), transparent),
+    radial-gradient(900px 400px at 90% 90%, rgba(118,75,162,0.06), transparent),
+    linear-gradient(180deg, #071027 0%, #081222 100%);
+  color: #e6eef8;
+  -webkit-font-smoothing: antialiased;
+  padding: 28px 16px;
+}
+h1{
+  margin-bottom: 20px;
+}
+.navbar {
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+}
+
+.brand img {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: linear-gradient(180deg, #fff 0%, #f7f8ff 100%);
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 4px 16px rgba(102,126,234,0.1);
+}
+main.container {
+  margin: 40px auto 0; /* dá um espaçamento de 40px abaixo do nav */
+  display: flex;
+  justify-content: flex-start; /* card vem logo abaixo */
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nav-actions a {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition: all .2s ease;
+}
+
+.nav-actions a:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.06);
+}
+
+.nav-actions a.active {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: white;
+  box-shadow: 0 4px 12px rgba(102,126,234,0.25);
+}
+.btn{
+    margin-top: 20px;
+  }
+  .subtitle{
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+.card {
+  max-width: 400px;
+  text-align: center;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  padding: 50px;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+.card h2 {
+  color: var(--card);
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+input[type="text"] {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.05);
+  color: var(--card);
+  font-size: 15px;
+  transition: all .15s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent1);
+  box-shadow: 0 0 8px rgba(102,126,234,0.4);
+}
+.btn {
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  box-shadow: 0 4px 16px rgba(102,126,234,0.25);
+  cursor: pointer;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102,126,234,0.3);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--card);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.btn.px {
+  background: linear-gradient(90deg, #f6d365, #fda085);
+  color: #1b1b1b;
+  font-weight: 800;
+}
+.form-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.contract-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: background .15s;
+}
+
+.contract-card:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.contract-location {
+  margin-top: 20px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.badge {
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.status-pago {
+  object-position: right;
+  max-width: 70px;
+  background: rgba(46,204,113,0.1);
+  color: var(--success);
+}
+
+.status-pendente {
+  background: rgba(231,76,60,0.1);
+  color: var(--danger);
+}
+
+.status-vencer {
+  background: rgba(243,156,18,0.1);
+  color: var(--warning);
+}
+@media (max-width: 768px) {
+  body { padding: 16px 8px; }
+  .navbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .brand img { width: 42px; height: 42px; }
+  .container { grid-template-columns: 1fr; gap: 12px; }
+  .contract-actions { flex-direction: column; align-items: stretch; }
+  .btn.small { width: 100%; }
+  .btn{
+    margin-top: 20px;
+  }
+  .card{
+    margin-top: 30px;
+    text-align: c;
+  }
+  .btn {
+    margin-top: 30px;
+  }
+  .subtitle{
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+  .brand h1{
+    margin-bottom: 20px;
+  }
+}
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+  padding: 10px 0;
+  font-size: 0.85rem;
+  color: #aaa;
+  z-index: 999;
+}
+footer a {
+  color: #a48fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+footer a:hover {
+  color: #c4b5ff;
+  text-decoration: underline;
+}
+
+</style>
+</head>
+
+<body>
+  <nav>
+    <div class="brand">
+      <img src="PHOTO-2025-10-23-15-30-45.jpg" alt="Logo Fly Mídia" >
+      <h1>Fly Mídia — <br> Área do Cliente</h1>
+    </div>
+    
+  </nav>
+
+  <main class="container">
+    <!-- MAIN AREA (esquerda) -->
+    <section class="main">
+      <!-- LOGIN / CONSULTA -->
+      <div class="card" id="loginCard" s>
+        <h2>Consultar Contratos</h2>
+        <p class="subtitle">Digite seu CPF para visualizar suas assinaturas, vencimentos e status.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cpfInput">CPF</label>
+            <input type="text" id="cpfInput" placeholder="000.000.000-00" maxlength="14" />
+          </div>
+          <div style="width:140px;" class="btna">
+            <button class="btn" style="width:100%" onclick="consultarCPF()">Consultar</button>
+          </div>
+        </div>
+
+        <div id="errorMessage" class="error-message" role="alert"></div>
+        
+      </div>
+
+      <!-- ÁREA DO CLIENTE (inicialmente oculta) -->
+      <div class="card" id="clientArea" style="display:none;">
+        <div class="contract-top" style="margin-bottom:10px;">
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div style="display:flex; flex-direction:column;">
+              <h2 id="clientName">Olá, Cliente</h2>
+              <div class="note">Aqui estão seus contratos encontrados.</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn small ghost" onclick="sair()">Sair</button>
+            <!-- manter compatibilidade com abrirWhatsApp -->
+            <a class="btn small" href="https://wa.me/5575998713085" target="_blank" rel="noopener">Suporte via WhatsApp</a>
+          </div>
+        </div>
+
+        <div id="contractsList">
+          <!-- Exemplo que será substituído pelo JS -->
+          <div class="contract-card">
+  <div class="contract-top" style="text-align: center;">
+    <div class="contract-left">
+      <div class="contract-location" >LOCAL</div> <!-- aqui o JS substitui -->
+      <div style="margin-top:6px;">
+        <div style="font-weight:800; color:var(--card)">Nome do Cliente</div>
+        <div class="contract-meta">Plano — <span style="font-weight:700">R$ 0,00</span></div>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <div class="badge status-pendente">Pendente</div>
+      <div class="contract-meta" style="margin-top:6px">Vencimento: --/--/----</div>
+    </div>
+  </div>
+
+  <div class="contract-row">
+    <div class="contract-meta">Cidade: —</div>
+  </div>
+
+  <div class="contract-actions">
+    <button class="btn px">💸 Fazer PIX via WhatsApp</button>
+    <button class="btn ghost small">📋 Copiar INFO</button>
+    <a class="btn ghost small" href="#">🔍 Visualizar</a>
+  </div>
+</div>
+
+      </div>
+    </section>
+
+
+  </main>
+<!-- RODAPÉ -->
+<footer style="text-align:center;padding:18px 0;color:#888;font-size:0.9rem;opacity:0.8;">
+  Desenvolvido por 
+  <a href="https://www.instagram.com/codingtech_ti/" 
+     target="_blank" 
+     style="color:#a48fff;text-decoration:none;font-weight:600;">
+     Codingtech
+  </a>
+</footer>
+
+  <!-- SCRIPTS -->
+  <!-- Firebase SDKs (mantive as no seu arquivo original) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <!-- seu script principal (preserve script.js) -->
+  <script src="script.js"></script>
+
+  <!-- Mantive a configuração Firebase e NÃO redeclarei abrirWhatsApp (já existe em script.js) -->
+  <script>
+    // Firebase config — mantive a configuração original (não altere)
+    const firebaseConfig = {
+      apiKey: "AIzaSyBn58dQwxfp-WAIpU3jcGQJ1ZFhs7AHjTk",
+      authDomain: "flymidia-ccd8f.firebaseapp.com",
+      projectId: "flymidia-ccd8f",
+      storageBucket: "flymidia-ccd8f.appspot.com",
+      messagingSenderId: "79513987797",
+      appId: "1:79513987797:web:1f3854bcaaf4500001d05c",
+      measurementId: "G-S89Y3ZTEG6"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // Função auxiliar simples para sair (restaura a tela de consulta)
+    function sair(){
+      const loginCard = document.getElementById('loginCard');
+      const clientArea = document.getElementById('clientArea');
+      const contractsList = document.getElementById('contractsList');
+      const cpfInput = document.getElementById('cpfInput');
+      if (clientArea) clientArea.style.display = 'none';
+      if (loginCard) loginCard.style.display = 'block';
+      if (contractsList) contractsList.innerHTML = '';
+      if (cpfInput) cpfInput.value = '';
+      // reset sidebar
+      document.getElementById('res_count').textContent = '—';
+      document.getElementById('res_pending').textContent = '—';
+      document.getElementById('res_paid').textContent = '—';
+      document.getElementById('res_next').textContent = '—';
+      const err = document.getElementById('errorMessage');
+      if (err) { err.style.display = 'none'; err.textContent = ''; }
+    }
+
+    // Copiar para clipboard (reaproveita função do seu script.js se existir)
+    async function copiarParaClipboard(texto){
+      if (window.copiarParaClipboard){
+        // se script.js já define, usa ele
+        return window.copiarParaClipboard(texto);
+      }
+      try {
+        await navigator.clipboard.writeText(texto);
+        alert('Copiado para a área de transferência.');
+      } catch (e) {
+        prompt('Copie manualmente:', texto);
+      }
+    }
+
+    // Essa pequena rotina atualiza os resumos na sidebar — será chamada pelo seu script.js depois de consultar
+    // O seu script.js já retorna as informações necessárias; aqui fazemos apenas atualizações de UI caso queira.
+    // Exemplo de uso: atualizarResumo({count:2, pending:1, paid:1, next:'25/10/2025'});
+    function atualizarResumo(obj){
+      if (!obj) return;
+      if (obj.count !== undefined) document.getElementById('res_count').textContent = obj.count;
+      if (obj.pending !== undefined) document.getElementById('res_pending').textContent = obj.pending;
+      if (obj.paid !== undefined) document.getElementById('res_paid').textContent = obj.paid;
+      if (obj.next !== undefined) document.getElementById('res_next').textContent = obj.next;
+    }
+
+    // Observação: seu script.js já possui a função consultarCPF() que mostra os contratos em #contractsList.
+    // Se quiser, posso adaptar o script.js para também chamar atualizarResumo(...) automaticamente
+    // ao finalizar a consulta — quer que eu faça isso também no script.js agora?
+  </script>
+</body>
+</html>
